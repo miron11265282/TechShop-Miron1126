@@ -6,6 +6,11 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      site_only:
+        description: "Только сайт (без сборки игры)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -15,6 +20,7 @@ env:
 
 jobs:
   export:
+    if: ${{ !inputs.site_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     container:
@@ -85,6 +91,7 @@ jobs:
     if: always()
     permissions:
       pages: write
+      contents: read
       id-token: write
     environment:
       name: github-pages
@@ -97,7 +104,10 @@ jobs:
         continue-on-error: true
       - run: |
           mkdir -p site/play
+          if [ ! -f web/TechShop-Web.zip ]; then mkdir -p web; gh release download --repo "$GITHUB_REPOSITORY" -p TechShop-Web.zip -D web || true; fi
           if [ -f web/TechShop-Web.zip ]; then unzip -o web/TechShop-Web.zip -d site/play; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
