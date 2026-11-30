@@ -16,6 +16,7 @@ env:
 jobs:
   export:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     container:
       image: barichello/godot-ci:4.3
     strategy:
@@ -64,7 +65,7 @@ jobs:
       - name: Упаковка
         working-directory: game/${{ matrix.out }}
         run: |
-          apt-get update -qq && apt-get install -y -qq zip > /dev/null || true
+          command -v zip >/dev/null || (timeout 180 apt-get update -qq && timeout 180 apt-get install -y -qq zip > /dev/null) || true
           zip -r ../../TechShop-${{ matrix.preset == 'Windows Desktop' && 'Windows' || matrix.preset }}.zip .
       - uses: actions/upload-artifact@v4
         with:
