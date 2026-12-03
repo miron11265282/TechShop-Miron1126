@@ -11,6 +11,8 @@
 <a href="https://github.com/miron11265282/TechShop-Miron1126/commits"><img src="https://img.shields.io/github/last-commit/miron11265282/TechShop-Miron1126?style=flat-square&label=обновлено" alt="last commit"></a>
 </p>
 
+<p align="center"><a href="https://miron11265282.github.io/TechShop-Miron1126/"><b>Сайт проекта</b></a> &nbsp; <a href="https://miron11265282.github.io/TechShop-Miron1126/play/">Играть в браузере</a> &nbsp; <a href="https://miron11265282.github.io/">Все игры Miron1126</a></p>
+
 <p align="center">
 <a href="https://github.com/miron11265282/TechShop-Miron1126/releases/latest"><img src="https://img.shields.io/badge/⬇_Скачать_·_Download-f28c28?style=for-the-badge" alt="" height="36"></a>
 <a href="DESIGN.md"><img src="https://img.shields.io/badge/📄_Дизайн--документ-2b2b2b?style=for-the-badge" alt="" height="36"></a>
