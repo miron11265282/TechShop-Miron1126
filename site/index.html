@@ -2,234 +2,94 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>miron1126 TechShop — игра про ремонт компьютеров</title>
-<meta name="description" content="miron1126 TechShop — игра про ремонт компьютеров от miron1126. Чини ПК с 1995 по 2026 год, ставь Windows, лови вирусы, открой свой компьютерный клуб.">
-<meta name="author" content="miron1126">
-<meta property="og:title" content="miron1126 TechShop">
-<meta property="og:description" content="Почини. Собери. Разгони. Игра про ремонт компьютеров от miron1126.">
-<meta property="og:image" content="img/pc2024.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechShop: игра про ремонт компьютеров, Miron1126</title>
+<meta name="description" content="TechShop — бесплатная игра про ремонт компьютеров с 1995 по 2026 год: Windows, вирусы, сборка и свой компьютерный клуб.">
+<meta property="og:title" content="TechShop: игра про ремонт компьютеров, Miron1126">
+<meta property="og:description" content="TechShop — бесплатная игра про ремонт компьютеров с 1995 по 2026 год: Windows, вирусы, сборка и свой компьютерный клуб.">
+<meta property="og:image" content="https://miron11265282.github.io/TechShop-Miron1126/img/desk.jpg">
+<meta name="theme-color" content="#E7E9EC">
+<link rel="icon" href="https://miron11265282.github.io/favicon.ico">
+<link rel="stylesheet" href="f/fonts.css">
 <style>
-:root{--bg:#0b0c0f;--fg:#f2f4f7;--dim:#9aa3ad;--acc:#ff8a1f;--card:#15171c}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#E7E9EC;--ink:#15171B;--soft:#5F6670;--line:#C9CDD3;--hot:#F2700C}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:22px;padding:14px 5vw;background:rgba(11,12,15,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
-nav .logo{font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px}
-nav .logo i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#1a1205;font-style:normal;font-weight:900}
-nav .sp{flex:1}
-nav a.l{color:var(--dim);font-size:14px}
-nav a.l:hover{color:var(--fg)}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s}
-.btn.p{background:var(--acc);color:#1a1205}
-.btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,138,31,.35)}
-.btn.s{border:1px solid rgba(255,255,255,.2)}
-.btn.s:hover{background:rgba(255,255,255,.06)}
-header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 5vw 60px;position:relative}
-header:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 20%,rgba(255,138,31,.18),transparent),radial-gradient(50% 40% at 15% 80%,rgba(74,159,240,.12),transparent);z-index:-1}
-h1{font-size:clamp(46px,9vw,120px);font-weight:900;letter-spacing:-.04em;line-height:.95}
-h1 span{color:var(--acc)}
-.tag{font-size:clamp(20px,3vw,32px);font-weight:700;margin-top:18px}
-.lead{color:var(--dim);max-width:640px;margin:16px auto 30px;font-size:18px}
-.hero-img{margin-top:50px;width:min(1100px,92vw);border-radius:22px;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:perspective(1200px) rotateX(8deg);transition:transform .6s}
-.hero-img:hover{transform:perspective(1200px) rotateX(0)}
-section{padding:110px 5vw;max-width:1200px;margin:0 auto}
-h2{font-size:clamp(34px,5vw,60px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
-h2 span{color:var(--acc)}
-.sub{color:var(--dim);font-size:19px;margin-top:12px;max-width:700px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:44px}
-.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:26px;transition:.3s}
-.card:hover{transform:translateY(-4px);border-color:rgba(255,138,31,.4)}
-.card b{display:block;font-size:20px;margin:10px 0 6px}
-.card p{color:var(--dim);font-size:15px}
-.ico{width:44px;height:44px;border-radius:12px;background:rgba(255,138,31,.14);display:grid;place-items:center;font-size:22px}
-.shot{width:100%;border-radius:18px;margin-top:40px;box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.06)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.two img{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.06)}
-.eras{display:flex;gap:12px;overflow-x:auto;margin-top:40px;padding-bottom:10px;scroll-snap-type:x mandatory}
-.era{min-width:220px;scroll-snap-align:start;border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(255,255,255,.06)}
-.era .y{font-size:42px;font-weight:900}
-.era p{color:var(--dim);font-size:14px}
-.busya{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
-.cat{width:200px;height:200px;cursor:pointer;transition:transform .2s}
-.cat:active{transform:scale(.94)}
-.meow{color:var(--acc);font-weight:700;min-height:26px;margin-top:10px}
-.dl{text-align:center}
-.dl .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
-footer{padding:50px 5vw;color:var(--dim);font-size:14px;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
-.reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
-.reveal.on{opacity:1;transform:none}
-@media(max-width:720px){nav a.l{display:none}.two{grid-template-columns:1fr}.busya{grid-template-columns:1fr;text-align:center}.cat{margin:0 auto}}
-.tm{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;align-items:stretch}
-.crt{background:#000;border-radius:22px;padding:22px;font:15px/1.6 ui-monospace,Consolas,monospace;color:#c8c8c8;border:10px solid #2a2c33;box-shadow:inset 0 0 60px rgba(255,255,255,.05);min-height:330px;position:relative;overflow:hidden}
-.crt:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);pointer-events:none}
-.crt b{color:#fff}.crt .ok{color:#7dff7d}.crt .hl{color:var(--acc)}
-.crt.y95{color:#bfbfbf;font-family:"Courier New",monospace}.crt.y12{border-color:#1a6fd1}.crt.y21{border-color:#7a3df0;box-shadow:0 0 50px -10px #7a3df0}
-.yr{font-size:clamp(64px,10vw,120px);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--acc)}
-.tm input[type=range]{width:100%;accent-color:var(--acc);margin:18px 0 6px}
-.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:14px;font-size:15px}.spec span{color:var(--dim)}
-.price{font-size:28px;font-weight:900;margin-top:16px}.price small{font-size:14px;color:var(--dim);font-weight:400}
-.quiz{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:26px;margin-top:22px}
-.quiz .q{font-size:22px;font-weight:800;margin:6px 0 16px}
-.quiz .o{display:flex;flex-wrap:wrap;gap:10px}.quiz .o button{background:#1f2229;color:var(--fg);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:10px 20px;font:700 16px Inter,sans-serif;cursor:pointer}
-.quiz .o button:hover{border-color:var(--acc)}.quiz .o .g{background:#1f6f3a;border-color:#3ddc84}.quiz .o .b{background:#6f1f2a;border-color:#ff5a6e}
-.quiz .sc{color:var(--dim);margin-top:14px;font-size:14px}.quiz .sc b{color:var(--acc)}
-@media(max-width:820px){.tm{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.name{position:fixed;left:0;right:0;bottom:-0.12em;z-index:0;font:800 clamp(70px,15.6vw,300px)/1 Unbounded,sans-serif;letter-spacing:-.055em;color:#D5D8DD;white-space:nowrap;text-align:center;pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+body.deep .name{opacity:0;transform:translateY(20%)}
+header{position:fixed;top:0;left:0;right:0;z-index:5;background:linear-gradient(var(--bg) 60%,transparent);display:flex;align-items:center;gap:22px;padding:20px clamp(20px,4vw,56px)}
+header b{font:800 18px Unbounded;letter-spacing:-.02em}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+header nav a{text-decoration:none;color:var(--soft)}header nav a:hover{color:var(--ink)}
+main{position:relative;z-index:2}
+.ch{min-height:100vh;display:flex;align-items:center;padding:0 clamp(20px,6vw,96px)}
+.tx{max-width:430px}
+.ch h1{font:800 clamp(38px,4.6vw,64px)/1.02 Unbounded;letter-spacing:-.04em;margin:0 0 20px}
+.ch h2{font:800 clamp(34px,4vw,54px)/1.02 Unbounded;letter-spacing:-.04em;margin:0 0 14px}
+.ch p{margin:0 0 14px;color:#2E333A;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 24px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.facts b{display:block;color:var(--ink);font:500 22px Unbounded;letter-spacing:-.03em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-block;padding:13px 22px;border-radius:999px;font:600 16px "Golos Text";text-decoration:none;border:1.5px solid var(--ink);transition:background .15s,color .15s}
+.b.dark{background:var(--ink);color:#fff}.b:hover{background:var(--ink);color:#fff}.b.dark:hover{background:var(--hot);border-color:var(--hot)}
+.b:focus-visible,header a:focus-visible,.rail button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.hint{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:15px;margin-top:26px}
+.hint i{width:22px;height:34px;border:1.5px solid var(--soft);border-radius:12px;position:relative}
+.hint i:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--soft);animation:wheel 1.8s infinite}
+@keyframes wheel{60%{transform:translateY(8px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hint i:after{animation:none}}
+.rail{position:fixed;right:clamp(16px,3vw,44px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:4px;opacity:0;transition:opacity .4s;pointer-events:none}
+body.deep .rail{opacity:1;pointer-events:auto}
+body.zoom .rail{opacity:0;pointer-events:none}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:14px;color:var(--soft);padding:4px 0}
+.rail button:after{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;transition:background .2s,transform .2s}
+.rail button.on{color:var(--ink)}.rail button.on:after{background:var(--hot);border-color:var(--hot);transform:scale(1.3)}
+.end{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,6vw,96px)}
+.end h2{font:800 clamp(38px,4.8vw,70px)/1.02 Unbounded;letter-spacing:-.05em;margin:0 0 26px;max-width:600px}
+.end .row{display:flex;flex-wrap:wrap;gap:10px}
+footer{position:relative;z-index:2;padding:26px clamp(20px,6vw,96px) 40px;color:var(--soft);font-size:14px}
+@media (max-width:820px){
+ header nav{display:none}
+ .ch{align-items:flex-end;padding-bottom:6vh}
+ .tx{background:linear-gradient(transparent,rgba(231,233,236,.92) 30px);padding-top:30px;max-width:none}
+ .facts{display:none}
+ .ch h2{font-size:30px;margin-bottom:8px}
+ .rail{display:none}
+ .ch p{font-size:16px}
+}
+.nogl .name{position:static;display:block;color:#cfd3d8}
+.fb{display:none;width:100%;border-radius:14px;margin-bottom:18px}
+.nogl .fb{display:block}.nogl #gl,.nogl .rail{display:none}
+.ver{font-size:14px!important;color:var(--soft)!important;min-height:1.4em;margin:-4px 0 6px!important}
+.keys{position:fixed;left:clamp(20px,6vw,96px);bottom:22px;z-index:4;font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.keys kbd{font:500 12px "Golos Text";border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:#f4f5f7;color:var(--ink)}
+@media (max-width:820px){.keys{display:none}}
+
+.endp{max-width:560px;color:#2E333A;font-size:18px;margin:-8px 0 24px}
 </style>
 </head>
 <body>
-<nav>
-  <a class="logo" href="#"><i>m</i>miron1126 TechShop</a>
-  <span class="sp"></span>
-  <a class="l" href="#features">Возможности</a>
-  <a class="l" href="#eras">Эпохи</a>
-  <a class="l" href="#lab">Машина времени</a>
-  <a class="l" href="#busya">Буся</a>
-  <a class="btn p" href="#download">Скачать</a>
-</nav>
-
-<header>
-  <div>
-    <h1>miron1126<br><span>TechShop</span></h1>
-    <div class="tag">Почини. Собери. Разгони.</div>
-    <p class="lead">Игра про ремонт компьютеров. Начни в 1995 году с Pentium 75 в своей комнате — дойди до небоскрёба в 2026-м.</p>
-    <a class="btn p" href="#download">Скачать бесплатно</a>
-    <a class="btn s" href="play/">Играть в браузере</a>
-    <img class="hero-img" src="img/pc2024.jpg" alt="Рабочее место в TechShop: открытый ПК и монитор с игрой">
-  </div>
-</header>
-
-<section id="features">
-  <h2 class="reveal">Как настоящая<br><span>мастерская.</span></h2>
-  <p class="sub reveal">Каждый компьютер нарисован в разрезе. Детали перетаскиваешь прямо в корпус, на мониторе — то, что реально происходит с ПК.</p>
-  <div class="grid">
-    <div class="card reveal"><div class="ico">🔧</div><b>Железо своей эпохи</b><p>Процессоры, платы, память EDO…DDR5, видеокарты от S3 Trio до RTX. Сокеты, шины и разъёмы должны подходить.</p></div>
-    <div class="card reveal"><div class="ico">💿</div><b>Установка систем</b><p>Записывай флешку в Rufus, настраивай BIOS и UEFI, ставь DOS, Windows 95…11 и Linux. Не забудь бэкап!</p></div>
-    <div class="card reveal"><div class="ico">🐞</div><b>Вирусы</b><p>Лови вирусы антивирусом или вручную: диспетчер задач, автозагрузка, командная строка.</p></div>
-    <div class="card reveal"><div class="ico">🎮</div><b>Игры и FPS</b><p>Ставь игры, проверяй FPS на мониторе — от DOOM II до Cyberpunk. Разгоняй и чисти, чтобы не лагало.</p></div>
-    <div class="card reveal"><div class="ico">🏢</div><b>Свой бизнес</b><p>Комната → гараж → магазин → офис → небоскрёб. Нанимай работников, покупай верстаки.</p></div>
-    <div class="card reveal"><div class="ico">🕹️</div><b>Компьютерный клуб</b><p>Хит каждой эпохи, турниры, бар, консоли и VR-зона.</p></div>
-  </div>
-  <img class="shot reveal" src="img/desk.jpg" alt="Сесть за компьютер клиента: почта и диспетчер задач">
-</section>
-
-<section id="eras">
-  <h2 class="reveal">32 года истории<br><span>компьютеров.</span></h2>
-  <p class="sub reveal">20 дней — это год. Каждый год выходит новое железо, системы и игры.</p>
-  <div class="eras">
-    <div class="era"><div class="y">1995</div><p>Windows 95, Pentium 75, бежевые корпуса и ЭЛТ.</p></div>
-    <div class="era"><div class="y">2001</div><p>Windows XP, AGP, первые вирусы-черви.</p></div>
-    <div class="era"><div class="y">2007</div><p>Vista и Aero, двухъядерники, ЖК-мониторы.</p></div>
-    <div class="era"><div class="y">2012</div><p>Плитки Windows 8, SSD, UEFI.</p></div>
-    <div class="era"><div class="y">2021</div><p>Windows 11, TPM, RGB везде.</p></div>
-    <div class="era"><div class="y">2026</div><p>Небоскрёб miron1126 и вид на Техноград.</p></div>
-  </div>
-  <div class="two">
-    <img class="reveal" src="img/pc1996.jpg" alt="1996 год">
-    <img class="reveal" src="img/club.jpg" alt="Компьютерный клуб">
-  </div>
-  <img class="shot reveal" src="img/city.jpg" alt="Город Техноград">
-</section>
-
-<section id="lab">
-  <h2 class="reveal">Машина<br><span>времени.</span></h2>
-  <p class="sub reveal">Двигай год и смотри, какой компьютер стоял бы у тебя на столе. Цены примерные.</p>
-  <div class="tm">
-    <div><div class="yr" id="yr">1995</div><input type="range" id="ys" min="1995" max="2026" value="1995" aria-label="год">
-      <div class="spec" id="spec"></div><div class="price" id="price"></div></div>
-    <div class="crt y95" id="crt"></div>
-  </div>
-  <div class="quiz reveal"><div style="color:var(--dim);font-size:13px;letter-spacing:.2em">УГАДАЙ ГОД</div><div class="q" id="qq"></div><div class="o" id="qo"></div><div class="sc">Очки: <b id="qs">0</b> · Серия: <b id="qst">0</b> · Рекорд: <b id="qb">0</b></div></div>
-</section>
-
-<section id="busya">
-  <div class="busya">
-    <svg class="cat" viewBox="0 0 200 200" id="cat" aria-label="Кошка Буся — погладь">
-      <circle cx="100" cy="120" r="62" fill="#6b6f76"/>
-      <ellipse cx="100" cy="140" rx="36" ry="40" fill="#f3f3f3"/>
-      <polygon points="48,82 58,30 88,64" fill="#6b6f76"/><polygon points="152,82 142,30 112,64" fill="#6b6f76"/>
-      <polygon points="56,74 62,44 80,64" fill="#f2a6b6"/><polygon points="144,74 138,44 120,64" fill="#f2a6b6"/>
-      <circle cx="100" cy="92" r="46" fill="#6b6f76"/>
-      <ellipse cx="82" cy="88" rx="9" ry="11" fill="#f5c542"/><ellipse cx="118" cy="88" rx="9" ry="11" fill="#f5c542"/>
-      <ellipse cx="82" cy="89" rx="3" ry="9" fill="#222" id="e1"/><ellipse cx="118" cy="89" rx="3" ry="9" fill="#222" id="e2"/>
-      <path d="M95 104 L105 104 L100 110 Z" fill="#f2a6b6"/>
-      <path d="M100 110 Q92 118 86 113 M100 110 Q108 118 114 113" stroke="#333" stroke-width="2" fill="none"/>
-    </svg>
-    <div>
-      <h2 class="reveal">Знакомьтесь,<br><span>Буся.</span></h2>
-      <p class="sub">Буся — моя племянница и главный помощник мастерской. Погладь её по голове, а за вкусняшку она подскажет, что сломалось.</p>
-      <div class="meow" id="meow">Нажми на Бусю</div>
-    </div>
-  </div>
-</section>
-
-<section id="download" class="dl">
-  <h2 class="reveal">Версия 2.0.0<br><span>«Перезагрузка».</span></h2>
-  <p class="sub reveal" style="margin:12px auto 0">Бесплатно. Windows, Linux, Android, macOS и прямо в браузере.</p>
-  <div class="row">
-    <a class="btn p" href="https://github.com/miron11265282/TechShop-Miron1126/releases/latest">Windows</a>
-    <a class="btn s" href="https://github.com/miron11265282/TechShop-Miron1126/releases/latest">Android (APK)</a>
-    <a class="btn s" href="https://github.com/miron11265282/TechShop-Miron1126/releases/latest">Linux</a>
-    <a class="btn s" href="https://github.com/miron11265282/TechShop-Miron1126/releases/latest">macOS</a>
-    <a class="btn s" href="play/">Играть в браузере</a>
-  </div>
-</section>
-
-<footer>
-  Сделано <b>miron1126</b> · талисман — кошка Буся ·
-  <a href="https://github.com/miron11265282">GitHub</a> ·
-  <a href="https://t.me/Claude_Coding_Miron1126">Telegram</a> ·
-  <a href="https://www.youtube.com/@Miron11265">YouTube</a><br>
-  Другие проекты: <a href="https://miron11265282.github.io/PhoneLogy-Miron1126/">PhoneLogy</a> · <a href="https://miron11265282.github.io/FlashLab-Miron1126/">Flash Lab</a> · <a href="https://miron11265282.github.io/TechVerse-Miron1126/">TechVerse</a> · <a href="https://miron11265282.github.io/mess/">miron1126mess</a> · <a href="https://miron11265282.github.io/Numerology-miron1126/">Нумерология</a> · <a href="https://miron11265282.github.io/">все проекты</a><br>
-  Названия игр и систем упомянуты только текстом и принадлежат их владельцам.
-</footer>
-
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const meows=["Мяу! (перевод: ещё!)","Мур-мур (перевод: почисти пыль в ПК)","Мяу? (перевод: где вкусняшка?)","Мррр (перевод: Windows 95 — классика)","Мяу! (перевод: не открывай вложения от незнакомцев)"];
-let n=0;
-document.getElementById('cat').addEventListener('click',()=>{
-  document.getElementById('meow').textContent=meows[n++%meows.length];
-  document.querySelectorAll('#e1,#e2').forEach(e=>{e.setAttribute('ry','2');setTimeout(()=>e.setAttribute('ry','9'),180)});
-});
-document.addEventListener('mousemove',ev=>{
-  const c=document.getElementById('cat').getBoundingClientRect();
-  const dx=Math.max(-3,Math.min(3,(ev.clientX-(c.left+c.width/2))/80));
-  document.getElementById('e1').setAttribute('cx',82+dx);document.getElementById('e2').setAttribute('cx',118+dx);
-});
-
-const PC=[
-[1995,'Intel Pentium 75 МГц','8 МБ EDO','S3 Trio64 (2D)','HDD 540 МБ','Windows 95','ЭЛТ 14"',4500,'Phoenix BIOS 4.0  Release 6.0','Memory Test: 8192K OK','Detecting IDE Primary Master... QUANTUM 540A','Starting Windows 95...'],
-[1997,'Intel Pentium MMX 200','32 МБ SDRAM','3dfx Voodoo (3D!)','HDD 2,1 ГБ','Windows 95 OSR2','ЭЛТ 15"',9000,'Award Modular BIOS v4.51PG','Memory Test: 32768K OK','3Dfx Voodoo Graphics detected','Starting Windows 95...'],
-[1999,'Intel Pentium III 500','128 МБ PC100','NVIDIA RIVA TNT2','HDD 10 ГБ','Windows 98 SE','ЭЛТ 17"',30000,'Award Medallion BIOS v6.0','Memory Test: 131072K OK','CD-ROM: 48x detected','Starting Windows 98...'],
-[2001,'AMD Athlon XP 1800+','256 МБ DDR','GeForce2 MX','HDD 40 ГБ','Windows XP','ЭЛТ 17"',25000,'AMI BIOS (C)2001','Memory Test: 262144K OK','AGP 4x enabled','Windows XP Professional'],
-[2004,'Intel Pentium 4 3,0 ГГц HT','512 МБ DDR','Radeon 9600','HDD 120 ГБ SATA','Windows XP SP2','ЖК 17"',28000,'Phoenix-Award BIOS v6.00PG','Memory Test: 524288K OK','Hyper-Threading: Enabled','Windows XP Professional'],
-[2007,'Intel Core 2 Duo E6600','2 ГБ DDR2','GeForce 8800 GTS','HDD 320 ГБ','Windows Vista','ЖК 20" широкий',35000,'AMI BIOS v2.61','DDR2-800 Dual Channel','PCI-E x16 GeForce 8800','Windows Vista Home Premium'],
-[2010,'Intel Core i5-750','4 ГБ DDR3','Radeon HD 5770','HDD 1 ТБ','Windows 7','Full HD 22"',32000,'AMI BIOS v2.80','DDR3-1333 Dual Channel','AHCI mode','Starting Windows'],
-[2013,'Intel Core i5-4670K','8 ГБ DDR3','GeForce GTX 760','SSD 128 ГБ + HDD 1 ТБ','Windows 8.1','Full HD 24"',40000,'UEFI BIOS (C) 2013','Fast Boot: Enabled','SSD: Samsung 840 EVO','Windows 8.1'],
-[2016,'Intel Core i5-6600K','16 ГБ DDR4','GeForce GTX 1060','SSD 250 ГБ + HDD 2 ТБ','Windows 10','Full HD 144 Гц',55000,'UEFI (C) 2016','DDR4-2400 XMP','NVMe: not found','Windows 10'],
-[2019,'AMD Ryzen 5 3600','16 ГБ DDR4','GeForce RTX 2060','NVMe 500 ГБ','Windows 10','QHD 27"',70000,'UEFI (C) 2019','DDR4-3200 XMP','NVMe: 500 GB','Windows 10'],
-[2021,'Intel Core i5-12400','16 ГБ DDR4','GeForce RTX 3060','NVMe 1 ТБ','Windows 11','QHD 165 Гц',110000,'UEFI (C) 2021','TPM 2.0: <span class="ok">Enabled</span>','Secure Boot: On','Windows 11'],
-[2024,'AMD Ryzen 7 7800X3D','32 ГБ DDR5','GeForce RTX 4070','NVMe 2 ТБ Gen4','Windows 11','QHD OLED',160000,'UEFI (C) 2024','DDR5-6000 EXPO','Resizable BAR: On','Windows 11'],
-[2026,'Ryzen 9 нового поколения','64 ГБ DDR5','GeForce RTX 50-й серии','NVMe 4 ТБ Gen5','Windows 11','4K 240 Гц OLED',250000,'UEFI (C) 2026','DDR5-8000','Wi-Fi 7 · USB4','Небоскрёб miron1126 приветствует!']];
-const L=['Процессор','Память','Видео','Диск','Система','Монитор'];
-function row(y){let r=PC[0];for(const p of PC)if(p[0]<=y)r=p;return r}
-const ys=document.getElementById('ys'),crt=document.getElementById('crt');let bt;
-function show(){const y=+ys.value,r=row(y);document.getElementById('yr').textContent=y;
- document.getElementById('spec').innerHTML=L.map((l,i)=>'<span>'+l+'</span><b>'+r[i+1]+'</b>').join('');
- document.getElementById('price').innerHTML='≈ '+r[7].toLocaleString('ru-RU')+' ₽ <small>сборка «как у всех» в '+r[0]+'</small>';
- crt.className='crt '+(y<2001?'y95':y<2012?'':y<2021?'y12':'y21');
- const lines=[r[8],'<b>'+r[1]+'</b>',r[9],r[10],'',r[11]+' <span class="hl">_</span>'];clearTimeout(bt);crt.innerHTML='';let i=0;
- (function nx(){if(i<lines.length){crt.innerHTML+=lines[i++]+'<br>';bt=setTimeout(nx,120)}})()}
-ys.oninput=show;show();
-let qs=0,qst=0,qb=+localStorage.getItem('ts_qb')||0;document.getElementById('qb').textContent=qb;
-function quiz(){const r=PC[Math.random()*PC.length|0],k=[1,3,4][Math.random()*3|0];document.getElementById('qq').textContent=L[k-1]+': «'+r[k]+'». Какой год?';
- const o=[r[0]];while(o.length<4){const y=PC[Math.random()*PC.length|0][0];if(!o.includes(y))o.push(y)}o.sort((a,b)=>a-b);const box=document.getElementById('qo');box.innerHTML='';
- o.forEach(y=>{const b=document.createElement('button');b.textContent=y;b.onclick=()=>{if(box.dataset.d)return;box.dataset.d=1;const ok=y===r[0];b.className=ok?'g':'b';[...box.children].forEach(x=>{if(+x.textContent===r[0])x.className='g'});
-  if(ok){qs+=10+qst*2;qst++}else qst=0;if(qs>qb){qb=qs;localStorage.setItem('ts_qb',qb)}document.getElementById('qs').textContent=qs;document.getElementById('qst').textContent=qst;document.getElementById('qb').textContent=qb;ys.value=r[0];show();setTimeout(quiz,1400)};box.appendChild(b)});delete box.dataset.d}
-quiz();
-</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="name" aria-hidden="true">TechShop</div>
+<header><b><a href="https://miron11265282.github.io/" style="text-decoration:none">TechShop</a></b><nav><a href="play/">Играть</a><a href="classic.html#lab">Машина времени</a><a href="https://github.com/miron11265282/TechShop-Miron1126/releases/latest">Скачать</a><a href="https://miron11265282.github.io/">Все игры</a></nav></header>
+<div class="rail" id="rail"><button data-k="1" data-go="1">Эпохи</button><button data-k="2" data-go="2">Диагностика</button><button data-k="3" data-go="3">Сборка</button><button data-k="4" data-go="4">Клуб</button><button data-k="5" data-go="5">Машина времени</button></div><div class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> листают разделы</div>
+<main>
+<section class="ch" id="s0"><div class="tx"><h1>TechShop</h1><p>Мастерская компьютеров с 1995 по 2026 год. Чини, собирай, разгоняй и открой свой клуб.</p><div class="btns"><a class="b dark dl" data-repo="TechShop-Miron1126" href="https://github.com/miron11265282/TechShop-Miron1126/releases/latest">Скачать</a><a class="b" href="play/">Играть в браузере</a></div><div class="hint"><i></i>Прокрути вниз или жми стрелки на клавиатуре</div></div></section>
+<section class="ch" id="s1"><div class="tx"><img class="fb" src="img3d/pc1996.jpg" alt="" loading="lazy"><h2>32 года компьютеров</h2><p>Начинаешь с бежевых коробок под Windows 95, заканчиваешь игровыми сборками 2026 года.</p><p class="ver" data-repo="TechShop-Miron1126"></p><div class="facts"><span><b>32</b>года</span><span><b>200+</b>игр для тестов</span></div></div></section>
+<section class="ch" id="s2"><div class="tx"><h2>Диагностика</h2><p>Включи и смотри на POST: память, диск, видеокарта. По писку и экрану понятно, что сломано.</p></div></section>
+<section class="ch" id="s3"><div class="tx"><img class="fb" src="img3d/pc2024.jpg" alt="" loading="lazy"><h2>Сборка и разгон</h2><p>Подбирай комплектующие под бюджет клиента, ставь Windows и гоняй бенчмарки.</p></div></section>
+<section class="ch" id="s4"><div class="tx"><img class="fb" src="img3d/club.jpg" alt="" loading="lazy"><h2>Город и клуб</h2><p>Мастерская растёт: свой район, клиенты, а потом компьютерный клуб.</p></div></section>
+<section class="ch" id="s5"><div class="tx"><img class="fb" src="img3d/city.jpg" alt="" loading="lazy"><h2>Машина времени</h2><p>Выбери год и посмотри, какой компьютер тогда был мечтой и сколько он стоил.</p><div class="btns"><a class="b dark" href="classic.html#lab">Открыть машину времени</a></div></div></section>
+<section class="end" id="s6"><h2>Компьютер собран. Включаем?</h2><p class="endp">Windows, Mac, Linux, Android и браузер.</p><div class="row"><a class="b dark dl" data-repo="TechShop-Miron1126" href="https://github.com/miron11265282/TechShop-Miron1126/releases/latest">Скачать</a><a class="b" href="play/">Играть в браузере</a><a class="b" href="classic.html">Прошлый сайт</a></div></section>
+</main>
+<footer>Сделано Miron1126. Все проекты: <a href="https://miron11265282.github.io/PhoneLogy-Miron1126/">PhoneLogy</a>, <a href="https://miron11265282.github.io/SignalLost-Miron1126/">Signal Lost</a>, <a href="https://miron11265282.github.io/FlashLab-Miron1126/">Flash Lab 7</a>, <a href="https://miron11265282.github.io/TechShop-Miron1126/">TechShop</a>, <a href="https://miron11265282.github.io/TechVerse-Miron1126/">TechVerse</a>, <a href="https://github.com/miron11265282/MironHub">Miron Hub</a>, <a href="https://miron11265282.github.io/mess/">miron1126mess</a>, <a href="https://miron11265282.github.io/Numerology-miron1126/">Нумерология</a>. <a href="https://t.me/miron1126">Telegram</a>, <a href="https://www.youtube.com/@Miron11265">YouTube</a>, <a href="https://github.com/miron11265282">GitHub</a>.</footer>
+<script>window.STORY=[{"s": "pc", "id": "desk"}, {"s": "pcshow", "id": "pc1996"}, {"s": "boot", "id": "pc1996", "brand": {"name": "TechShop", "sub": "Почини. Собери. Разгони.", "logo": null, "c1": "#2a1405", "c2": "#120a04"}}, {"s": "pcshow", "id": "pc2024"}, {"s": "pcshow", "id": "club"}, {"s": "pcshow", "id": "city"}, {"s": "pcshow", "id": "desk"}];window.IMGDIR='img3d/';
+document.querySelectorAll('#rail button').forEach(function(b){b.onclick=function(){var s=document.querySelectorAll('.ch,.end')[+b.dataset.go];s&&s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});</script>
+<script src="3d-app.js"></script>
+<script type="module" src="3d-engine.js"></script>
 </body>
 </html>
