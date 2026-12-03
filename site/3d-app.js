@@ -18,5 +18,10 @@ document.querySelectorAll('.ver').forEach(function(v){var repo=v.dataset.repo,bt
  function apply(r){if(!r||!r.tag_name)return;v.textContent='Версия '+r.tag_name.replace(/^v/,'')+', обновлено '+ago(r.published_at);
   if(os&&btn){var a=(r.assets||[]).filter(function(x){return pick[os].test(x.name)})[0];if(a){btn.href=a.browser_download_url;btn.textContent='Скачать для '+osName}}}
  if(cache[repo])return apply(cache[repo]);
- fetch('https://api.github.com/repos/miron11265282/'+repo+'/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(r){if(!r)return;cache[repo]={tag_name:r.tag_name,published_at:r.published_at,assets:(r.assets||[]).map(function(a){return{name:a.name,browser_download_url:a.browser_download_url}})};try{sessionStorage.setItem('rel',JSON.stringify(cache))}catch(e){}apply(cache[repo])}).catch(function(){})});
+ fetch('https://api.github.com/repos/miron11265282/'+repo+'/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(r){if(!r)return;cache[repo]={tag_name:r.tag_name,published_at:r.published_at,assets:(r.assets||[]).map(function(a){return{name:a.name,size:a.size,browser_download_url:a.browser_download_url}})};try{sessionStorage.setItem('rel',JSON.stringify(cache))}catch(e){}apply(cache[repo])}).catch(function(){})});
+// install block: mark the visitor's system, refresh links from the latest release
+document.querySelectorAll('.get').forEach(function(g){var me=g.querySelector('li[data-os="'+os+'"]');if(me)me.classList.add('me');
+ var repo=g.dataset.repo;function upd(r){if(!r||!r.assets)return;g.querySelectorAll('a[data-re]').forEach(function(a){var re=new RegExp(a.dataset.re,'i'),c=r.assets.filter(function(x){return re.test(x.name)&&!/\.blockmap$|\.yml$/.test(x.name)}),cur=a.getAttribute('href').split('/').pop(),hit=c.filter(function(x){return x.name===cur})[0];
+  if(!hit&&c.length){var li=a.closest('li'),sp=li.querySelector('.gl span');a.href=c[0].browser_download_url;if(sp)sp.textContent=c[0].name+(c[0].size>1048576?', '+Math.round(c[0].size/1048576)+' МБ':'')}})}
+ if(cache[repo])upd(cache[repo]);else setTimeout(function(){upd(cache[repo])},4000)});
 })();

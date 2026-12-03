@@ -168,6 +168,11 @@ function morph(m,A,B){cubes.visible=m>0&&m<1;if(!cubes.visible)return;for(let i=
 /* ---------- states ---------- */
 const POSE={front:{p:[0,0,0],r:[0.16,-0.32,-0.08],s:1.08},expl:{p:[-0.1,0,0],r:[0.42,-1.02,-0.12],s:0.92},mat:{p:[0,-0.1,0],r:[-1.05,0,0.05],s:1.05},spin:{p:[0,0,0],r:[0.12,0,0],s:1},chat:{p:[0,0.02,0],r:[0.08,-0.28,Math.PI/2],s:0.92},num:{p:[-0.55,0,0],r:[0.1,0.32,Math.PI/2],s:0.8},old:{p:[0,0,0],r:[0.5,0.45,0.12],s:1},end:{p:[0,0,0],r:[0.16,-0.4,-0.08],s:1},pc:{p:[0,0,0],r:[0.08,-0.42,0],s:0.82},pcface:{p:[0,0,0],r:[0,0,0],s:0.82}};
 const base=(o,pose)=>({obj:o,p:[...POSE[pose].p],r:[...POSE[pose].r],s:POSE[pose].s,e:0,mat:0,cab:0,zoom:0,dig:0,spin:0,key:o+pose});
+/* page widgets draw into window.WCANVAS and set window.WDIRTY=1; engine shows it on the monitor (pcw) or phone (phw) */
+const WT={};function wtex(ph){const c=window.WCANVAS;if(!c)return null;
+ if(!WT.m){WT.m=new THREE.CanvasTexture(c);WT.m.colorSpace=THREE.SRGBColorSpace;WT.m.anisotropy=8;if(c.height>c.width){WT.po=document.createElement('canvas');WT.po.width=1260;WT.po.height=600}WT.p=new THREE.CanvasTexture(WT.po||c);WT.p.colorSpace=THREE.SRGBColorSpace;WT.p.anisotropy=8;window.WDIRTY=1}
+ if(window.WDIRTY){window.WDIRTY=0;if(WT.po){const x=WT.po.getContext('2d');x.setTransform(1,0,0,1,0,0);x.translate(1260,0);x.rotate(Math.PI/2);x.drawImage(c,0,0,600,1260)}WT.m.needsUpdate=true;WT.p.needsUpdate=true}
+ return ph?WT.p:WT.m}
 const ST={
  show:(q,a)=>{const s=base('phone',a.pose||'front');s.scr=()=>shot(a.id);return s},
  explode:(q,a)=>{const s=base('phone','expl');s.e=ease(cl(q*1.7));s.scr=()=>shot(a.id);return s},
@@ -180,6 +185,8 @@ const ST={
  num:(q,a)=>{const s=base('phone','num');s.dig=cl((q-0.12)/0.5);s.scr=()=>D.num(q);return s},
  glitch:(q,a)=>{const s=base('phone','old');s.scr=()=>D.glitch(cl((q-0.1)/0.6));return s},
  call:(q,a)=>{const s=base('phone','chat');s.scr=t=>D.call(q,t);return s},
+ pcw:(q,a)=>{const s=base('pc','pc');s.mon=()=>wtex(0)||shot(a.id||'ts-desk');return s},
+ phw:(q,a)=>{const s=base('phone',a.pose||'front');s.scr=()=>wtex(1)||shot(a.id);return s},
  pcshow:(q,a)=>{const s=base('pc','pc');s.mon=()=>shot(a.id);return s},
  hub:(q,a)=>{const s=base('phone','front');s.scr=()=>D.hub(cl(q));return s},
  end:(q,a)=>{const s=base('phone','end');s.scr=()=>shot(a.id||'phonelogy');return s}
