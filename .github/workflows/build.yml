@@ -108,7 +108,7 @@ jobs:
           if [ -f web/TechShop-Web.zip ]; then unzip -o web/TechShop-Web.zip -d site/play; fi
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: site
       - uses: actions/deploy-pages@v4
