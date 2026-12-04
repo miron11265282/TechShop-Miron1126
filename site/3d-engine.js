@@ -87,6 +87,52 @@ const keyTex=drawOnce(1024,320,(c,w,h)=>{c.fillStyle='#d9d0b8';c.fillRect(0,0,w,
 const kb=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.04,0.32),[beige,beige,new THREE.MeshStandardMaterial({map:keyTex,roughness:.6}),beige,beige,beige]);kb.position.set(-0.3,-0.48,0.55);kb.rotation.x=0.08;pc.add(kb);
 pc.scale.setScalar(0.82);
 
+/* ---------- frying pan, pancake, stove (CookingMiron1126) ---------- */
+const pan=new THREE.Group();stage.add(pan);pan.visible=false;
+const iron=new THREE.MeshStandardMaterial({color:0x2a2d31,roughness:.42,metalness:.75});
+const panIn=new THREE.MeshStandardMaterial({color:0x1c1e21,roughness:.6,metalness:.5});
+const lp=[];[[0,0],[0.6,0],[0.66,0.01],[0.7,0.05],[0.74,0.13],[0.76,0.15],[0.73,0.15],[0.69,0.07],[0.64,0.035],[0,0.035]].forEach(([r,y])=>lp.push(new THREE.Vector2(r,y)));
+const panBody=new THREE.Mesh(new THREE.LatheGeometry(lp,64),iron);pan.add(panBody);
+const panFloor=new THREE.Mesh(new THREE.CircleGeometry(0.64,64),panIn);panFloor.rotation.x=-Math.PI/2;panFloor.position.y=0.036;pan.add(panFloor);
+const wood=new THREE.MeshStandardMaterial({map:drawOnce(256,64,(c,w,h)=>{c.fillStyle='#7a4a26';c.fillRect(0,0,w,h);for(let i=0;i<40;i++){c.strokeStyle=`rgba(${40+rnd()*40},${20+rnd()*20},10,.35)`;c.lineWidth=1+rnd()*2;c.beginPath();const y=rnd()*h;c.moveTo(0,y);c.bezierCurveTo(w*.3,y+rnd()*8-4,w*.6,y+rnd()*8-4,w,y+rnd()*6-3);c.stroke()}}),roughness:.7});
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.045,0.22,16),iron);neck.rotation.z=Math.PI/2+0.18;neck.position.set(0.85,0.12,0);pan.add(neck);
+const handle=new THREE.Mesh(new RoundedBoxGeometry(0.62,0.08,0.1,3,0.035),wood);handle.position.set(1.22,0.19,0);handle.rotation.z=0.18;pan.add(handle);
+function cake(top){return drawOnce(256,256,(c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,10,w/2,h/2,w/2);g.addColorStop(0,top?'#f2c66b':'#f7dc95');g.addColorStop(.8,top?'#e0a447':'#efc979');g.addColorStop(1,top?'#b8742a':'#d9a95a');c.fillStyle=g;c.fillRect(0,0,w,h);
+ for(let i=0;i<(top?150:60);i++){const r=2+rnd()*(top?11:6),x=w/2+(rnd()-.5)*w*.9,y=h/2+(rnd()-.5)*h*.9;c.fillStyle=top?`rgba(${120+rnd()*40},${60+rnd()*30},20,${.25+rnd()*.4})`:`rgba(200,150,70,${.2+rnd()*.25})`;c.beginPath();c.ellipse(x,y,r,r*(.6+rnd()*.5),rnd()*3,0,7);c.fill()}})}
+const cakeSide=new THREE.MeshStandardMaterial({color:0xd9a050,roughness:.8});
+const pancake=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.025,64),[cakeSide,new THREE.MeshStandardMaterial({map:cake(0),roughness:.75}),new THREE.MeshStandardMaterial({map:cake(1),roughness:.75})]);
+pancake.position.y=0.05;pan.add(pancake);
+// stove: dark stGlass top with a glowing burner and gas flames
+const stove=new THREE.Group();stove.userData.skip=1;pan.add(stove);
+const enamel=new THREE.MeshStandardMaterial({color:0xefe9df,roughness:.45,metalness:.1});
+const stBody=new THREE.Mesh(new RoundedBoxGeometry(2.3,0.5,1.7,4,0.06),enamel);stBody.position.set(0.15,-0.43,0);stove.add(stBody);
+const stGlass=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.02,1.6),new THREE.MeshStandardMaterial({color:0x121417,roughness:.15,metalness:.4}));stGlass.position.set(0.15,-0.17,0);stove.add(stGlass);
+const ringMat=new THREE.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:0});
+const burner=new THREE.Mesh(new THREE.RingGeometry(0.42,0.6,64),ringMat);burner.rotation.x=-Math.PI/2;burner.position.set(0,-0.155,0);stove.add(burner);
+const burner2=new THREE.Mesh(new THREE.RingGeometry(0.2,0.3,48),new THREE.MeshBasicMaterial({color:0x2a2d31}));burner2.rotation.x=-Math.PI/2;burner2.position.set(0.95,-0.155,0.45);stove.add(burner2);
+const flames=new THREE.Group();stove.add(flames);const flameMat=new THREE.MeshBasicMaterial({color:0x4aa8ff,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false});
+for(let i=0;i<18;i++){const f=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.14,8),flameMat);const a=i/18*Math.PI*2;f.position.set(Math.cos(a)*0.47,-0.09,Math.sin(a)*0.47);f.userData.a=a;flames.add(f)}
+const knobs=[];for(let i=0;i<4;i++){const k=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.05,24),new THREE.MeshStandardMaterial({color:0x2a2d31,roughness:.4}));k.rotation.x=Math.PI/2;k.position.set(-0.55+i*0.3,-0.4,0.87);stove.add(k);knobs.push(k)}
+// plate with a growing stack, berries and sour cream
+const plate=new THREE.Group();plate.userData.skip=1;pan.add(plate);plate.position.set(-1.35,-0.15,0.15);
+const plateM=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.5,0.04,64),new THREE.MeshStandardMaterial({color:0xfbfaf6,roughness:.25}));plate.add(plateM);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.012,8,64),new THREE.MeshStandardMaterial({color:0xF2700C,roughness:.4}));rim.rotation.x=Math.PI/2;rim.position.y=0.022;plate.add(rim);
+const stack=[];for(let i=0;i<7;i++){const c=pancake.clone();c.position.set((rnd()-.5)*0.03,0.04+i*0.028,(rnd()-.5)*0.03);c.scale.setScalar(0.92);c.rotation.y=rnd()*6;plate.add(c);stack.push(c)}
+const cream=new THREE.Mesh(new THREE.SphereGeometry(0.14,24,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xfffbf0,roughness:.35}));cream.scale.y=.55;plate.add(cream);
+const berries=[];for(let i=0;i<6;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.045,16,12),new THREE.MeshStandardMaterial({color:i%2?0x7a1430:0x2b2a6e,roughness:.3}));const a=i/6*Math.PI*2+.4;b.userData.o=[Math.cos(a)*0.24,Math.sin(a)*0.24];plate.add(b);berries.push(b)}
+// steam
+const steamTex=drawOnce(64,64,(c,w,h)=>{const g=c.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h)});
+const steam=[];for(let i=0;i<14;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0}));sp.userData.o=rnd();sp.userData.x=(rnd()-.5)*0.8;sp.userData.z=(rnd()-.5)*0.6;pan.add(sp);steam.push(sp)}
+const panParts=[panBody,panFloor,neck,handle,pancake];
+function cookPan(s,t){// s.flip 0..1 toss, s.stove 0..1 stove fade-in, s.fire 0..1, s.stack 0..1, s.steam 0..1
+ const f=s.flip||0,ft=window.__flipT?cl((performance.now()-window.__flipT)/850):1,n=(window.__flips||0)-(ft<1?1:0),u=Math.max(Math.sin(Math.PI*f),Math.sin(Math.PI*ft)*1.1);pancake.position.set(-0.02*u,0.05+u*0.85,0);pancake.rotation.set(0,0,0);pancake.rotation.x=-Math.PI*(ease(cl(f))+n+ease(ft));pancake.rotation.z=u*0.25;
+ const st=s.stove||0;stove.visible=st>0.01;stove.position.y=-0.6*(1-ease(st));[stBody.material,stGlass.material].forEach(m=>{m.transparent=st<1;m.opacity=st});
+ const fire=s.fire||0;ringMat.opacity=fire*0.55;flames.visible=fire>0.02;flames.children.forEach((fl,i)=>{const k=0.7+0.3*Math.sin(t*14+i*1.7);fl.scale.set(1,fire*k,1);fl.position.y=-0.15+0.07*fire*k});
+ knobs[0].rotation.y=fire*2.2;
+ const sk=s.stack||0;plate.visible=sk>0.01;plate.scale.setScalar(Math.max(0.001,ease(cl(sk*3))));stack.forEach((c,i)=>c.visible=sk*8>i+1);const top=Math.min(7,Math.floor(sk*8));cream.position.y=0.04+top*0.028+0.01;cream.visible=sk>0.8;berries.forEach((b,i)=>{b.visible=sk>0.85+i*0.02;b.position.set(b.userData.o[0],cream.position.y+0.02,b.userData.o[1])});
+ const sm=s.steam||0;steam.forEach(p=>{const a=(t*0.35+p.userData.o)%1;p.position.set(p.userData.x+Math.sin(t+p.userData.o*9)*0.06,0.12+a*1.1,p.userData.z);p.scale.setScalar(0.25+a*0.5);p.material.opacity=sm*0.3*Math.sin(Math.PI*a)})}
+
+
 /* ---------- screens ---------- */
 const fast=canvas(1260,600),boot=canvas(1024,768),reel=canvas(1260,600),chat=canvas(1260,600),numc=canvas(1260,600),gl=canvas(1260,600),hub=canvas(1260,600);
 const OS=[["MS-DOS 1.25",1982,"l"],["Windows 98",1998,"u"],["Windows 10",2015,"u"],["Mac System 6",1988,"e"],["OS X El Capitan",2015,"u"],["iOS 5",2011,"r"],["Android 1.5 Cupcake",2009,"e"],["Android 12",2021,"c"],["Tizen",2018,"r"],["EMUI 5",2016,"c"],["ColorOS 13",2022,"c"],["Nothing OS 3.0",2024,"r"],["CyanogenMod 11",2013,"u"],["LineageOS 18.1",2021,"c"],["Firefox OS",2013,"e"],["Ubuntu 4.10",2004,"e"],["Debian 13",2025,"u"],["Zorin OS 17",2023,"c"],["FydeOS",2018,"r"],["HP-UX 11i",2000,"l"],["RISC OS 5",2002,"e"],["Palm webOS",2009,"e"],["KaiOS 2.5",2017,"r"],["Solaris 2.6",1997,"l"]];
@@ -166,8 +212,8 @@ function sample(root){root.updateMatrixWorld(true);const inv=stage.matrixWorld.c
 function morph(m,A,B){cubes.visible=m>0&&m<1;if(!cubes.visible)return;for(let i=0;i<NC;i++){const c=cr[i],u=cl((m-c.d)/0.65),e=ease(u);dummy.position.lerpVectors(A[i],B[i],e);dummy.position.y+=Math.sin(Math.PI*e)*c.h;dummy.position.x+=Math.sin(Math.PI*e)*Math.sin(c.r)*0.25;dummy.rotation.set(c.r+e*c.sp,c.r*2+e*c.sp,0);dummy.scale.setScalar(c.s*(0.35+0.9*Math.sin(Math.PI*u)));dummy.updateMatrix();cubes.setMatrixAt(i,dummy.matrix)}cubes.instanceMatrix.needsUpdate=true}
 
 /* ---------- states ---------- */
-const POSE={front:{p:[0,0,0],r:[0.16,-0.32,-0.08],s:1.08},expl:{p:[-0.1,0,0],r:[0.42,-1.02,-0.12],s:0.92},mat:{p:[0,-0.1,0],r:[-1.05,0,0.05],s:1.05},spin:{p:[0,0,0],r:[0.12,0,0],s:1},chat:{p:[0,0.02,0],r:[0.08,-0.28,Math.PI/2],s:0.92},num:{p:[-0.55,0,0],r:[0.1,0.32,Math.PI/2],s:0.8},old:{p:[0,0,0],r:[0.5,0.45,0.12],s:1},end:{p:[0,0,0],r:[0.16,-0.4,-0.08],s:1},pc:{p:[0,0,0],r:[0.08,-0.42,0],s:0.82},pcface:{p:[0,0,0],r:[0,0,0],s:0.82}};
-const base=(o,pose)=>({obj:o,p:[...POSE[pose].p],r:[...POSE[pose].r],s:POSE[pose].s,e:0,mat:0,cab:0,zoom:0,dig:0,spin:0,key:o+pose});
+const POSE={front:{p:[0,0,0],r:[0.16,-0.32,-0.08],s:1.08},expl:{p:[-0.1,0,0],r:[0.42,-1.02,-0.12],s:0.92},mat:{p:[0,-0.1,0],r:[-1.05,0,0.05],s:1.05},spin:{p:[0,0,0],r:[0.12,0,0],s:1},chat:{p:[0,0.02,0],r:[0.08,-0.28,Math.PI/2],s:0.92},num:{p:[-0.55,0,0],r:[0.1,0.32,Math.PI/2],s:0.8},old:{p:[0,0,0],r:[0.5,0.45,0.12],s:1},end:{p:[0,0,0],r:[0.16,-0.4,-0.08],s:1},pc:{p:[0,0,0],r:[0.08,-0.42,0],s:0.82},pcface:{p:[0,0,0],r:[0,0,0],s:0.82},pan:{p:[0,-0.1,0],r:[0.62,-0.35,0.04],s:0.95},stove:{p:[-0.12,0.12,0],r:[0.5,-0.5,0.02],s:0.66},plate:{p:[0.12,0.1,0],r:[0.55,-0.2,0.02],s:0.6}};
+const base=(o,pose)=>({obj:o,p:[...POSE[pose].p],r:[...POSE[pose].r],s:POSE[pose].s,e:0,mat:0,cab:0,zoom:0,dig:0,spin:0,flip:0,stove:0,fire:0,stack:0,steam:0,key:o+pose});
 /* page widgets draw into window.WCANVAS and set window.WDIRTY=1; engine shows it on the monitor (pcw) or phone (phw) */
 const WT={};function wtex(ph){const c=window.WCANVAS;if(!c)return null;
  if(!WT.m){WT.m=new THREE.CanvasTexture(c);WT.m.colorSpace=THREE.SRGBColorSpace;WT.m.anisotropy=8;if(c.height>c.width){WT.po=document.createElement('canvas');WT.po.width=1260;WT.po.height=600}WT.p=new THREE.CanvasTexture(WT.po||c);WT.p.colorSpace=THREE.SRGBColorSpace;WT.p.anisotropy=8;window.WDIRTY=1}
@@ -185,6 +231,9 @@ const ST={
  num:(q,a)=>{const s=base('phone','num');s.dig=cl((q-0.12)/0.5);s.scr=()=>D.num(q);return s},
  glitch:(q,a)=>{const s=base('phone','old');s.scr=()=>D.glitch(cl((q-0.1)/0.6));return s},
  call:(q,a)=>{const s=base('phone','chat');s.scr=t=>D.call(q,t);return s},
+ pan:(q,a)=>{const s=base('pan','pan');s.flip=a.still?0:cl((q-0.3)/0.4);s.steam=0.6;return s},
+ stove:(q,a)=>{const s=base('pan','stove');s.stove=1;s.fire=ease(cl((q-0.15)/0.3));s.steam=s.fire;s.flip=cl((q-0.6)/0.3);return s},
+ plate:(q,a)=>{const s=base('pan','plate');s.stove=1;s.fire=1;s.steam=1;s.stack=cl(0.15+q*1.1);return s},
  pcw:(q,a)=>{const s=base('pc','pc');s.mon=()=>wtex(0)||shot(a.id||'ts-desk');return s},
  phw:(q,a)=>{const s=base('phone',a.pose||'front');s.scr=()=>wtex(1)||shot(a.id);return s},
  pcshow:(q,a)=>{const s=base('pc','pc');s.mon=()=>shot(a.id);return s},
@@ -194,10 +243,12 @@ const ST={
 const STORY=window.STORY;
 const specAt=(k,q)=>{const a=STORY[Math.max(0,Math.min(STORY.length-1,k))];return ST[a.s](q,a)};
 const SAMP={};
-function apply(s,t){const o=s.obj==='phone'?ph:pc;o.position.set(...s.p);o.rotation.set(...s.r);if(s.spin)o.rotation.y+=Math.sin(t*0.9)*0.6;o.scale.setScalar(s.s);
- if(s.obj==='phone'){layers.forEach(([m,z,sp])=>m.position.z=z+sp*s.e);mat.material.opacity=s.mat;mat.visible=s.mat>0.01;cable.visible=s.cab>0.01;cable.scale.x=Math.max(s.cab,0.001);cable.position.set(W/2+0.01+(1-s.cab)*0.6,0,0)}}
-function samp(s){if(SAMP[s.key])return SAMP[s.key];const z={...s,spin:0,e:0,mat:0,cab:0};apply(z,0);stage.updateMatrixWorld(true);return SAMP[s.key]=sample(z.obj==='phone'?ph:pc)}
-function mix(a,b,u){const s={...b};s.p=a.p.map((v,i)=>lerp(v,b.p[i],u));s.r=a.r.map((v,i)=>lerp(v,b.r[i],u));s.s=lerp(a.s,b.s,u);['e','mat','cab','zoom','dig'].forEach(k=>s[k]=lerp(a[k],b[k],u));return s}
+const OBJ={phone:ph,pc:pc,pan:pan};
+function apply(s,t){const o=OBJ[s.obj];o.position.set(...s.p);o.rotation.set(...s.r);if(s.spin)o.rotation.y+=Math.sin(t*0.9)*0.6;o.scale.setScalar(s.s);
+ if(s.obj==='phone'){layers.forEach(([m,z,sp])=>m.position.z=z+sp*s.e);mat.material.opacity=s.mat;mat.visible=s.mat>0.01;cable.visible=s.cab>0.01;cable.scale.x=Math.max(s.cab,0.001);cable.position.set(W/2+0.01+(1-s.cab)*0.6,0,0)}
+ if(s.obj==='pan')cookPan(s,t)}
+function samp(s){if(SAMP[s.key])return SAMP[s.key];const z={...s,spin:0,e:0,mat:0,cab:0};apply(z,0);stage.updateMatrixWorld(true);const o=OBJ[z.obj],v=o.visible;o.visible=true;const r=SAMP[s.key]=sample(o);o.visible=v;return r}
+function mix(a,b,u){const s={...b};s.p=a.p.map((v,i)=>lerp(v,b.p[i],u));s.r=a.r.map((v,i)=>lerp(v,b.r[i],u));s.s=lerp(a.s,b.s,u);['e','mat','cab','zoom','dig','flip','stove','fire','stack','steam'].forEach(k=>s[k]=lerp(a[k],b[k],u));return s}
 
 /* ---------- loop ---------- */
 let sp=0,tsp=0,mx=0,my=0,mobile=false;
@@ -219,10 +270,10 @@ function loop(now){const t=now*0.001;
  const bx=mobile?0:0.62,by=mobile?0.78:0.02;
  stage.position.set(bx,by,0);stage.scale.setScalar(mobile?0.62:1);stage.rotation.set(0,0,0);stage.updateMatrixWorld(true);
  let cur=specAt(k,q);const prev=k>0?specAt(k-1,1):cur;
- let showPh=cur.obj==='phone',showPc=cur.obj==='pc',m=1;
- if(prev.obj!==cur.obj&&k>0){m=cl((q-0.04)/0.46);const A=samp(prev),B=samp(specAt(k,0));if(m<0.1){cur=prev}showPh=(m<0.1?prev:cur).obj==='phone'&&(m<0.1||m>0.9);showPc=(m<0.1?prev:cur).obj==='pc'&&(m<0.1||m>0.9);morph(m,A,B)}
+ let vis=cur.obj,m=1;
+ if(prev.obj!==cur.obj&&k>0){m=cl((q-0.04)/0.46);const A=samp(prev),B=samp(specAt(k,0));if(m<0.1){cur=prev}vis=(m<0.1||m>0.9)?cur.obj:'';morph(m,A,B)}
  else{cubes.visible=false;const u=ease(cl(q/0.25));if(k>0&&u<1)cur=mix(prev,cur,u)}
- ph.visible=showPh;pc.visible=showPc;
+ ph.visible=vis==='phone';pc.visible=vis==='pc';pan.visible=vis==='pan';
  apply(cur,t);
  if(cur.obj==='phone'&&cur.scr)scrM.map=cur.scr(t);
  if(cur.obj==='pc'&&cur.mon)monM.map=cur.mon(t);
